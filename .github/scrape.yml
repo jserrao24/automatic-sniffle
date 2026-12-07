@@ -22,17 +22,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      # If your script uses external libraries (like requests or beautifulsoup4),
-      # uncomment the lines below and list them after pip install:
-      # - name: Install dependencies
-      #   run: pip install requests beautifulsoup4
+      # Active step to install required web scraping libraries
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
 
       - name: Run probe script
         run: python probe_fresh_produce_stock.py
 
       - name: Commit and push updated data
         run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add data/
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update fresh produce stock data" && git push)
