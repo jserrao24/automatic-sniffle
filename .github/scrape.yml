@@ -1,0 +1,38 @@
+name: Probe Fresh Produce Stock
+
+on:
+  schedule:
+    # Runs at minute 0 past every 6th hour (00:00, 06:00, 12:00, 18:00 UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch: # Allows you to trigger a test run manually in GitHub
+
+permissions:
+  contents: write # Required so the action can save updated CSV/JSON files
+
+jobs:
+  run-scraper:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # If your script uses external libraries (like requests or beautifulsoup4),
+      # uncomment the lines below and list them after pip install:
+      # - name: Install dependencies
+      #   run: pip install requests beautifulsoup4
+
+      - name: Run probe script
+        run: python probe_fresh_produce_stock.py
+
+      - name: Commit and push updated data
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update fresh produce stock data" && git push)
