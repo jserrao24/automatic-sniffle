@@ -5,3 +5,10 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2026-12-06 18:18:17 HST,43561552052281,Organic Lacinato Kale,MA‘O Organic Farms (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,4.99,https://farmlinkhawaii.com/products/organic-lacinato-kale?variant=43561552052281
 2026-12-06 18:18:17 HST,44148839383097,Organic Long Eggplant,Ginger Ridge Farms (Hawaiʻi),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,5.99,https://farmlinkhawaii.com/products/organic-long-eggplant?variant=44148839383097
 2026-12-06 18:18:17 HST,44006834307129,Organic Powerhouse Baby Kale Salad Mix,Kahumana Organic Farms (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,7.49,https://farmlinkhawaii.com/products/organic-baby-kale-mix?variant=44006834307129
+2026-12-07 08:00:58 HST,43915199053881,Cherry Tomato,Sensei Farms (Lanai),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,5.99,https://farmlinkhawaii.com/products/cherry-tomato?variant=43915199053881
+2026-12-07 08:00:58 HST,43561566371897,Organic Tahitian Lime,MA‘O Organic Farms (Oʻahu),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,5.99,https://farmlinkhawaii.com/products/organic-lime?variant=43561566371897
+2026-12-07 08:00:58 HST,45937648435257,Toasted Coconut,Neko Koneko (Oʻahu),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,10.99,https://farmlinkhawaii.com/products/toasted-coconut?variant=45937648435257
+2026-12-07 08:00:58 HST,43561551167545,Organic Keiki Crimini Mushroom,Small Kine Farm (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,7.99,https://farmlinkhawaii.com/products/organic-keiki-crimini-mushroom?variant=43561551167545
+2026-12-07 08:00:58 HST,43561489629241,Italian Parsley,Okoʻa Farms (Maui),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,3.49,https://farmlinkhawaii.com/products/italian-parsley?variant=43561489629241
+2026-12-07 08:00:58 HST,43561471705145,Green Onion,From Our Farmers (Hawaiʻi),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,2.99,https://farmlinkhawaii.com/products/green-onion?variant=43561471705145
+2026-12-07 08:00:58 HST,43561469902905,Green Cabbage,Okoʻa Farms (Maui),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,7.89,https://farmlinkhawaii.com/products/green-cabbage?variant=43561469902905
