@@ -234,3 +234,12 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2026-12-15 22:27:08 HST,43561565061177,Organic Spinach,Okoʻa Farms (Maui),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,24,6.99,https://farmlinkhawaii.com/products/organic-spinach?variant=43561565061177
 2026-12-15 22:27:08 HST,43915070177337,Romaine Lettuce Mix,Sensei Farms (Lanai),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,9,5.49,https://farmlinkhawaii.com/products/romaine-lettuce-mix?variant=43915070177337
 2026-12-15 22:27:08 HST,43561626402873,Swiss Chard,Okoʻa Farms (Maui),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,14,4.49,https://farmlinkhawaii.com/products/chard-swiss?variant=43561626402873
+2026-12-16 10:56:56 HST,43561613819961,Sharwil Avocado,Kāne Plantation Avocado (Hawaiʻi),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,2.89,https://farmlinkhawaii.com/products/sharwil-avocado?variant=43561613819961
+2026-12-16 10:56:56 HST,44696173346873,Apple Banana,From Our Farmers (Hawaiʻi),FRUIT,RESTOCKED,SOLD_OUT,IN_STOCK,46,4.99,https://farmlinkhawaii.com/products/apple-banana-1?variant=44696173346873
+2026-12-16 10:56:56 HST,43561620799545,Star Apple,Kahuku Family Farms (Oʻahu),FRUIT,RESTOCKED,SOLD_OUT,IN_STOCK,7,8.99,https://farmlinkhawaii.com/products/star-apple?variant=43561620799545
+2026-12-16 10:56:56 HST,45477147508793,ʻUlu Corn Chowder,Hōʻiliʻili Market (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,18.99,https://farmlinkhawaii.com/products/ʻulu-corn-chowder?variant=45477147508793
+2026-12-16 10:56:56 HST,44860431073337,Sea Asparagus,Olakai Hawaii (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,6.99,https://farmlinkhawaii.com/products/sea-asparagus?variant=44860431073337
+2026-12-16 10:56:56 HST,43561633808441,Vanilla Bean - Grade A,Laie Vanilla Company (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,10.99,https://farmlinkhawaii.com/products/vanilla-bean-grade-a?variant=43561633808441
+2026-12-16 10:56:56 HST,43561393094713,Broccoli Microgreen,Hukilau Farms Microgreens (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,4.99,https://farmlinkhawaii.com/products/broccoli-microgreen?variant=43561393094713
+2026-12-16 10:56:56 HST,43561506865209,Lacinato Kale,Okoʻa Farms (Maui),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,27,4.49,https://farmlinkhawaii.com/products/lacinato-kale?variant=43561506865209
+2026-12-16 10:56:56 HST,43561546743865,Organic Green Onion,From Our Farmers (Hawaiʻi),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,26,3.69,https://farmlinkhawaii.com/products/organic-green-onion?variant=43561546743865
