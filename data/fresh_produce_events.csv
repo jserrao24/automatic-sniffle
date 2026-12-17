@@ -262,3 +262,7 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2026-12-17 02:45:45 HST,45916860416057,Organic Protein Pea Shoots,Kūpono Acres (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,9.99,https://farmlinkhawaii.com/products/protein-pea-shoot-microgreen?variant=45916860416057
 2026-12-17 02:45:45 HST,45916856582201,Organic Broccoli Blend Microgreen,Kūpono Acres (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,12.99,https://farmlinkhawaii.com/products/broccoli-blend-microgreen-copy?variant=45916856582201
 2026-12-17 02:45:45 HST,43561426485305,Family Medley Tomato,Ho Farms (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,5.99,https://farmlinkhawaii.com/products/family-medley-tomato?variant=43561426485305
+2026-12-17 11:56:30 HST,43561626861625,Tahitian Lime,Hua Orchards (Oʻahu),FRUIT,RESTOCKED,SOLD_OUT,IN_STOCK,27,3.99,https://farmlinkhawaii.com/products/tahitian-lime?variant=43561626861625
+2026-12-17 11:56:30 HST,45477147508793,ʻUlu Corn Chowder,Hōʻiliʻili Market (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,18.99,https://farmlinkhawaii.com/products/ʻulu-corn-chowder?variant=45477147508793
+2026-12-17 11:56:30 HST,43561426485305,Family Medley Tomato,Ho Farms (Oʻahu),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,1,5.99,https://farmlinkhawaii.com/products/family-medley-tomato?variant=43561426485305
+2026-12-17 11:56:30 HST,43561552052281,Organic Lacinato Kale,MA‘O Organic Farms (Oʻahu),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,3,4.99,https://farmlinkhawaii.com/products/organic-lacinato-kale?variant=43561552052281
