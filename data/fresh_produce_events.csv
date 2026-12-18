@@ -276,3 +276,5 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2026-12-18 02:24:55 HST,43561377660985,Avocado Cilantro Dressing,Sattvic Kitchen (Maui),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,10.99,https://farmlinkhawaii.com/products/avocado-cilantro-dressing?variant=43561377660985
 2026-12-18 02:24:55 HST,43561516859449,Malama Avocado,From Our Farmers (Hawaiʻi),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,5.53,https://farmlinkhawaii.com/products/avocado-malama?variant=43561516859449
 2026-12-18 02:24:55 HST,43561426485305,Family Medley Tomato,Ho Farms (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,5.99,https://farmlinkhawaii.com/products/family-medley-tomato?variant=43561426485305
+2026-12-18 11:48:08 HST,43561548218425,Organic Herb Bundle - Poultry Blend,Waialua Growers (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,4.69,https://farmlinkhawaii.com/products/organic-herb-bundle-poultry-blend?variant=43561548218425
+2026-12-18 11:48:08 HST,43561476358201,Hapa Eggplant,Ho Farms (Oʻahu),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,27,3.99,https://farmlinkhawaii.com/products/eggplant-hapa?variant=43561476358201
