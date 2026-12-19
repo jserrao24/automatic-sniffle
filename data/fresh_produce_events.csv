@@ -290,3 +290,15 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2026-12-19 01:47:26 HST,44148839383097,Organic Long Eggplant,Ginger Ridge Farms (Hawaiʻi),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,5.99,https://farmlinkhawaii.com/products/organic-long-eggplant?variant=44148839383097
 2026-12-19 01:47:26 HST,43561552052281,Organic Lacinato Kale,MA‘O Organic Farms (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,4.99,https://farmlinkhawaii.com/products/organic-lacinato-kale?variant=43561552052281
 2026-12-19 01:47:26 HST,51608923635769,Organic Napa Cabbage,Okoʻa Farms (Maui),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,9.99,https://farmlinkhawaii.com/products/organic-napa-cabbage?variant=51608923635769
+2026-12-19 11:06:31 HST,43561613819961,Sharwil Avocado,Kāne Plantation Avocado (Hawaiʻi),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,2.89,https://farmlinkhawaii.com/products/sharwil-avocado?variant=43561613819961
+2026-12-19 11:06:31 HST,44696173346873,Apple Banana,From Our Farmers (Hawaiʻi),FRUIT,RESTOCKED,SOLD_OUT,IN_STOCK,43,4.99,https://farmlinkhawaii.com/products/apple-banana-1?variant=44696173346873
+2026-12-19 11:06:31 HST,43561377660985,Avocado Cilantro Dressing,Sattvic Kitchen (Maui),FRUIT,RESTOCKED,SOLD_OUT,IN_STOCK,6,10.99,https://farmlinkhawaii.com/products/avocado-cilantro-dressing?variant=43561377660985
+2026-12-19 11:06:31 HST,43561432711225,Fuyu Persimmon,Hashimoto's Kula Persimmon & Cherimoya (Maui),FRUIT,RESTOCKED,SOLD_OUT,IN_STOCK,86,2.69,https://farmlinkhawaii.com/products/hashimoto-fuyu-persimmon?variant=43561432711225
+2026-12-19 11:06:31 HST,43561395454009,Butternut Squash,Kula Country Farm (Maui),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,8.99,https://farmlinkhawaii.com/products/butternut-squash?variant=43561395454009
+2026-12-19 11:06:31 HST,43561395552313,Butternut Squash,Kula Country Farm (Maui),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,11.24,https://farmlinkhawaii.com/products/butternut-squash?variant=43561395552313
+2026-12-19 11:06:31 HST,43561385951289,Bell Pepper,Maui Grown Tomatoes (Maui),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,90,2.99,https://farmlinkhawaii.com/products/bell-pepper?variant=43561385951289
+2026-12-19 11:06:31 HST,43561426485305,Family Medley Tomato,Ho Farms (Oʻahu),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,33,5.99,https://farmlinkhawaii.com/products/family-medley-tomato?variant=43561426485305
+2026-12-19 11:06:31 HST,43561438838841,Grape Tomato,Ho Farms (Oʻahu),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,11,5.99,https://farmlinkhawaii.com/products/ho-farms-grape-tomato?variant=43561438838841
+2026-12-19 11:06:31 HST,43561489530937,Italian Eggplant,Ho Farms (Oʻahu),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,27,3.99,https://farmlinkhawaii.com/products/eggplant-round?variant=43561489530937
+2026-12-19 11:06:31 HST,43561490743353,Jalapeno Pepper,Local Harvest (Maui),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,18,2.49,https://farmlinkhawaii.com/products/jalapeno-peppers?variant=43561490743353
+2026-12-19 11:06:31 HST,43561536553017,Organic Baby Napa Cabbage,MA‘O Organic Farms (Oʻahu),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,30,7.49,https://farmlinkhawaii.com/products/organic-baby-napa-cabbage?variant=43561536553017
