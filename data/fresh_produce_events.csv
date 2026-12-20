@@ -329,3 +329,8 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2026-12-20 01:54:24 HST,43561624371257,Sunshine Mix Microgreen,Kupu Place Aquaponics (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,11.99,https://farmlinkhawaii.com/products/sunshine-mix?variant=43561624371257
 2026-12-20 07:06:46 HST,43561406464057,Chop Suey Mix Microgreen,Kupu Place Aquaponics (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,10.99,https://farmlinkhawaii.com/products/chop-suey-mix?variant=43561406464057
 2026-12-20 07:06:46 HST,43561565061177,Organic Spinach,Okoʻa Farms (Maui),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,6.99,https://farmlinkhawaii.com/products/organic-spinach?variant=43561565061177
+2026-12-20 11:23:07 HST,51694553169977,Organic Sunrise Papaya,Kumu Farms (Maui),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,2.99,https://farmlinkhawaii.com/products/organic-sunrise-papaya-each?variant=51694553169977
+2026-12-20 11:23:07 HST,44015668756537,Mountain Apple Pie,Aloha Bites (Oʻahu),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,39.59,https://farmlinkhawaii.com/products/mountain-apple-pie?variant=44015668756537
+2026-12-20 11:23:07 HST,43561622831161,Sunflower Microgreen,Hukilau Farms Microgreens (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,8.99,https://farmlinkhawaii.com/products/sunflower-microgreen?variant=43561622831161
+2026-12-20 11:23:07 HST,43561406464057,Chop Suey Mix Microgreen,Kupu Place Aquaponics (Oʻahu),UNCLASSIFIED,RESTOCKED,SOLD_OUT,IN_STOCK,1,10.99,https://farmlinkhawaii.com/products/chop-suey-mix?variant=43561406464057
+2026-12-20 11:23:07 HST,43561497296953,Kalo (Taro),Kuwale Ridge Farms (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,4.99,https://farmlinkhawaii.com/products/taro-dryland?variant=43561497296953
