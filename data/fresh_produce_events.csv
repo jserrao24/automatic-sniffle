@@ -327,3 +327,5 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2026-12-20 01:54:24 HST,43561614049337,Sharwil Avocado - Bulk,Kāne Plantation Avocado (Hawaiʻi),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,9.89,https://farmlinkhawaii.com/products/sharwil-avocado-bulk-bag?variant=43561614049337
 2026-12-20 01:54:24 HST,43655018905657,Meyer Lemon,Lokoea Farms (Oʻahu),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,7.19,https://farmlinkhawaii.com/products/meyer-lemon-bulk?variant=43655018905657
 2026-12-20 01:54:24 HST,43561624371257,Sunshine Mix Microgreen,Kupu Place Aquaponics (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,11.99,https://farmlinkhawaii.com/products/sunshine-mix?variant=43561624371257
+2026-12-20 07:06:46 HST,43561406464057,Chop Suey Mix Microgreen,Kupu Place Aquaponics (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,10.99,https://farmlinkhawaii.com/products/chop-suey-mix?variant=43561406464057
+2026-12-20 07:06:46 HST,43561565061177,Organic Spinach,Okoʻa Farms (Maui),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,6.99,https://farmlinkhawaii.com/products/organic-spinach?variant=43561565061177
