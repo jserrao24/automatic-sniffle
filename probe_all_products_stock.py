@@ -7,14 +7,14 @@ Farm Link Hawaiʻi - Full Site Inventory & Restock Tracker (All Items)
 FEATURES
 --------
 1. Paginates through the entire Shopify /products.json catalog (all 2,100+ items).
-2. Preserves Shopify product_type as the category (defaults to UNCLASSIFIED).
+2. Preserves the Shopify product_type as the category (defaults to UNCLASSIFIED).
 3. Tracks every Shopify variant independently.
 4. Skips live HTML fetches when /products.json confirms available is False (units=0, SOLD_OUT)
    to keep runtime fast (~8-15 min) and prevent rate-limit blocks.
 5. Inspects live HTML product pages for all in-stock variants to capture exact order ceilings.
 6. Detects SOLD_OUT, RESTOCKED, RELISTED, and DELISTED transitions.
 7. Maintains historical sellout/restock counts, timeline CSV, event ledger, and JSON state.
-8. Records exact inspection timestamps in Hawaii Standard Time (HST).
+8. Records exact inspection timestamps in Hawaii Standard Time (HST) safely without system timezone dependencies.
 9. Preserves records when a product page cannot be inspected or catalog scan is incomplete.
 
 INSTALL:
@@ -28,12 +28,10 @@ import os
 import csv
 import json
 import time
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
 
 import requests
 from bs4 import BeautifulSoup
-
 
 # =========================================================
 # 1. CONFIGURATION
@@ -60,18 +58,17 @@ HEADERS = {
     )
 }
 
-
 # =========================================================
-# 2. HAWAII TIMESTAMPS
+# 2. HAWAII TIMESTAMPS (SAFE UTC-10 CALCULATION)
 # =========================================================
 
 def get_hst_timestamps():
-    """Returns full and column timestamps in Hawaii Standard Time."""
-    now = datetime.now(ZoneInfo("Pacific/Honolulu"))
-    full_ts = now.strftime("%Y-%m-%d %H:%M:%S HST")
-    col_ts = now.strftime("%Y-%m-%d %H:%M:%S")
+    """Returns full and column timestamps in Hawaii Standard Time (UTC-10)."""
+    # Hawaii is always exactly UTC-10 (No DST)
+    hst_now = datetime.now(timezone.utc) - timedelta(hours=10)
+    full_ts = hst_now.strftime("%Y-%m-%d %H:%M:%S HST")
+    col_ts = hst_now.strftime("%Y-%m-%d %H:%M:%S")
     return full_ts, col_ts
-
 
 # =========================================================
 # 3. HTTP SESSION
@@ -79,7 +76,6 @@ def get_hst_timestamps():
 
 SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
-
 
 def safe_get(url, timeout=REQUEST_TIMEOUT):
     """Requests a webpage with automatic rate-limit handling and exponential backoff."""
@@ -118,7 +114,6 @@ def safe_get(url, timeout=REQUEST_TIMEOUT):
             time.sleep(wait_time)
 
     raise requests.RequestException(f"Unable to retrieve {url} after retries.")
-
 
 # =========================================================
 # 4. FETCH ENTIRE CATALOG (ALL ITEMS)
@@ -165,7 +160,6 @@ def fetch_all_products():
 
     return all_products, catalog_complete
 
-
 # =========================================================
 # 5. LOAD AND SAVE STATE
 # =========================================================
@@ -179,21 +173,19 @@ def load_state():
             print(f"⚠️ Could not load state file: {error}")
     return {}
 
-
 def save_state(state):
     os.makedirs(DATA_DIR, exist_ok=True)
     with open(STATE_FILE, "w", encoding="utf-8") as file:
         json.dump(state, file, indent=2, ensure_ascii=False)
 
-
 # =========================================================
-# 6. INSPECT PRODUCT STOCK (WITH FAST-PATH FOR SOLD OUT)
+# 6. INSPECT PRODUCT STOCK (WITH INTELLIGENT FAST-PATH)
 # =========================================================
 
 def inspect_product_variant(product, variant, category):
     """
     Inspects a specific Shopify variant.
-    Returns (result_dict_or_None, did_http_request_bool).
+    Returns (result_dict, did_http_request_bool).
     """
     title = product.get("title", "").strip()
     variant_title = (variant.get("title") or "").strip()
@@ -283,7 +275,6 @@ def inspect_product_variant(product, variant, category):
         print(f"⚠️ Inspection failed: {full_title} (Variant {variant_id}): {error}")
         return None, True
 
-
 # =========================================================
 # 7. APPEND INVENTORY EVENTS
 # =========================================================
@@ -302,13 +293,13 @@ EVENT_HEADERS = [
     "url",
 ]
 
-
 def record_event(item, timestamp, event, previous_status, new_status):
     os.makedirs(DATA_DIR, exist_ok=True)
     file_exists = os.path.exists(EVENTS_CSV)
 
     with open(EVENTS_CSV, "a", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=EVENT_HEADERS)
+
         if not file_exists:
             writer.writeheader()
 
@@ -326,7 +317,6 @@ def record_event(item, timestamp, event, previous_status, new_status):
             "url": item.get("url", ""),
         })
 
-
 # =========================================================
 # 8. UPDATE TIMELINE AND DETECT TRANSITIONS
 # =========================================================
@@ -338,129 +328,3 @@ BASE_HEADERS = [
     "vendor",
     "current_price",
     "current_units",
-    "units_basis",
-    "status",
-    "previous_status",
-    "last_inspected",
-    "last_sold_out_at",
-    "last_restocked_at",
-    "total_sellout_count",
-    "total_restock_count",
-    "url",
-]
-
-
-def update_timeline(
-    previous_state,
-    current_results,
-    catalog_variant_ids,
-    catalog_complete,
-    full_ts,
-    col_ts,
-):
-    os.makedirs(DATA_DIR, exist_ok=True)
-
-    existing_rows = {}
-    existing_headers = []
-
-    if os.path.exists(TIMELINE_CSV):
-        with open(TIMELINE_CSV, "r", newline="", encoding="utf-8") as file:
-            reader = csv.DictReader(file)
-            existing_headers = list(reader.fieldnames or [])
-            for row in reader:
-                existing_rows[row["variant_id"]] = row
-
-    units_col = f"{col_ts} Units"
-    price_col = f"{col_ts} Price ($)"
-
-    historical_cols = [h for h in existing_headers if h not in BASE_HEADERS]
-    for column in [units_col, price_col]:
-        if column not in historical_cols:
-            historical_cols.append(column)
-
-    final_headers = BASE_HEADERS + historical_cols
-    current_dict = {item["variant_id"]: item for item in current_results}
-    updated_state = dict(previous_state)
-
-    all_variant_ids = list(
-        dict.fromkeys(list(existing_rows.keys()) + list(current_dict.keys()))
-    )
-
-    rows_to_write = []
-    transitions = {"SOLD_OUT": 0, "RESTOCKED": 0, "RELISTED": 0, "DELISTED": 0}
-
-    for variant_id in all_variant_ids:
-        row = existing_rows.get(variant_id, {}).copy()
-        old = previous_state.get(variant_id, {})
-
-        if variant_id in current_dict:
-            item = current_dict[variant_id]
-            new_status = item["status"]
-            previous_status = old.get("status", row.get("status", "UNKNOWN"))
-            last_sold_out = old.get("last_sold_out_at", row.get("last_sold_out_at", ""))
-            last_restocked = old.get("last_restocked_at", row.get("last_restocked_at", ""))
-            sellout_count = int(old.get("total_sellout_count", row.get("total_sellout_count", 0) or 0))
-            restock_count = int(old.get("total_restock_count", row.get("total_restock_count", 0) or 0))
-
-            if previous_status == "IN_STOCK" and new_status == "SOLD_OUT":
-                record_event(item, full_ts, "SOLD_OUT", previous_status, new_status)
-                last_sold_out = full_ts
-                sellout_count += 1
-                transitions["SOLD_OUT"] += 1
-                print(f"🔴 SOLD OUT: {item['title']} ({item['vendor']})")
-
-            elif previous_status == "SOLD_OUT" and new_status == "IN_STOCK":
-                record_event(item, full_ts, "RESTOCKED", previous_status, new_status)
-                last_restocked = full_ts
-                restock_count += 1
-                transitions["RESTOCKED"] += 1
-                print(f"🟢 RESTOCKED: {item['title']} ({item['vendor']})")
-
-            elif previous_status == "DELISTED" and new_status in ["IN_STOCK", "SOLD_OUT"]:
-                record_event(item, full_ts, "RELISTED", previous_status, new_status)
-                transitions["RELISTED"] += 1
-                print(f"🔵 RELISTED: {item['title']}")
-
-            effective_status = previous_status if new_status == "UNKNOWN" else new_status
-
-            row.update({
-                "variant_id": variant_id,
-                "product": item["title"],
-                "category": item["category"],
-                "vendor": item["vendor"],
-                "current_price": f'{item["price"]:.2f}',
-                "current_units": str(item["units"]) if item["units"] is not None else "",
-                "units_basis": item["units_basis"],
-                "status": effective_status,
-                "previous_status": previous_status,
-                "last_inspected": full_ts,
-                "last_sold_out_at": last_sold_out,
-                "last_restocked_at": last_restocked,
-                "total_sellout_count": sellout_count,
-                "total_restock_count": restock_count,
-                "url": item["url"],
-            })
-
-            row[units_col] = str(item["units"]) if item["units"] is not None else "-"
-            row[price_col] = f'{item["price"]:.2f}'
-
-            updated_state[variant_id] = {
-                **item,
-                "status": effective_status,
-                "last_inspected": full_ts,
-                "last_sold_out_at": last_sold_out,
-                "last_restocked_at": last_restocked,
-                "total_sellout_count": sellout_count,
-                "total_restock_count": restock_count,
-            }
-
-        elif catalog_complete and variant_id not in catalog_variant_ids:
-            previous_status = old.get("status", row.get("status", "UNKNOWN"))
-
-            if previous_status != "DELISTED":
-                delisted_item = {
-                    "variant_id": variant_id,
-                    "title": row.get("product", ""),
-                    "vendor": row.get("vendor", ""),
-                    "category": row.get("category", ""),
-                    "price": float(row.get("current
