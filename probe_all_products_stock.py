@@ -328,3 +328,4 @@ BASE_HEADERS = [
     "vendor",
     "current_price",
     "current_units",
+]
