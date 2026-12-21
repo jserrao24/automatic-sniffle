@@ -2,7 +2,7 @@ name: Track All Farm Link Products (Daily)
 
 on:
   schedule:
-    # Runs daily at 16:17 UTC (6:17 AM HST)
+    # Runs daily at 16:17 UTC (6:17 AM Hawaii Standard Time)
     - cron: '17 16 * * *'
   workflow_dispatch: # Allows manual one-click runs from the Actions tab
 
@@ -25,7 +25,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
+          # Removed cache: 'pip' to prevent requirements.txt check failures
 
       - name: Install dependencies
         run: |
@@ -39,4 +39,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git 
+          git add data/all_products_timeline.csv data/all_products_events.csv data/all_products_state.json
+
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): daily full-catalog inventory snapshot [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
