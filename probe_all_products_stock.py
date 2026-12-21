@@ -1,33 +1,13 @@
 #!/usr/bin/env python3
 """
 probe_all_products_stock.py
-
-Farm Link Hawaiʻi - Full Site Inventory & Restock Tracker (All Items)
-
-FEATURES
---------
-1. Paginates through the entire Shopify /products.json catalog (all 2,100+ items).
-2. Preserves the Shopify product_type as the category (defaults to UNCLASSIFIED).
-3. Tracks every Shopify variant independently.
-4. Skips live HTML fetches when /products.json confirms available is False (units=0, SOLD_OUT)
-   to keep runtime fast (~8-15 min) and prevent rate-limit blocks.
-5. Inspects live HTML product pages for all in-stock variants to capture exact order ceilings.
-6. Detects SOLD_OUT, RESTOCKED, RELISTED, and DELISTED transitions.
-7. Maintains historical sellout/restock counts, timeline CSV, event ledger, and JSON state.
-8. Records exact inspection timestamps in Hawaii Standard Time (HST) safely without system timezone dependencies.
-9. Preserves records when a product page cannot be inspected or catalog scan is incomplete.
-
-INSTALL:
-    pip install requests beautifulsoup4
-
-RUN:
-    python probe_all_products_stock.py
 """
 
 import os
 import csv
 import json
 import time
+import sys
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -59,12 +39,10 @@ HEADERS = {
 }
 
 # =========================================================
-# 2. HAWAII TIMESTAMPS (SAFE UTC-10 CALCULATION)
+# 2. HAWAII TIMESTAMPS
 # =========================================================
 
 def get_hst_timestamps():
-    """Returns full and column timestamps in Hawaii Standard Time (UTC-10)."""
-    # Hawaii is always exactly UTC-10 (No DST)
     hst_now = datetime.now(timezone.utc) - timedelta(hours=10)
     full_ts = hst_now.strftime("%Y-%m-%d %H:%M:%S HST")
     col_ts = hst_now.strftime("%Y-%m-%d %H:%M:%S")
@@ -78,7 +56,6 @@ SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 
 def safe_get(url, timeout=REQUEST_TIMEOUT):
-    """Requests a webpage with automatic rate-limit handling and exponential backoff."""
     max_attempts = 6
 
     for attempt in range(max_attempts):
@@ -120,7 +97,6 @@ def safe_get(url, timeout=REQUEST_TIMEOUT):
 # =========================================================
 
 def fetch_all_products():
-    """Paginates through Shopify's /products.json endpoint without category filtering."""
     all_products = []
     page = 1
     catalog_complete = False
@@ -148,6 +124,9 @@ def fetch_all_products():
 
         except Exception as error:
             print(f"⚠️ Catalog error on page {page}: {error}")
+            # CRITICAL FIX: If page 1 fails, raise the error so the workflow crashes visibly!
+            if page == 1:
+                raise RuntimeError(f"Failed to load page 1. The scraper is being blocked by Shopify: {error}")
             break
 
     if page > MAX_PAGES:
@@ -183,10 +162,6 @@ def save_state(state):
 # =========================================================
 
 def inspect_product_variant(product, variant, category):
-    """
-    Inspects a specific Shopify variant.
-    Returns (result_dict, did_http_request_bool).
-    """
     title = product.get("title", "").strip()
     variant_title = (variant.get("title") or "").strip()
     if variant_title and variant_title.lower() != "default title":
@@ -214,7 +189,6 @@ def inspect_product_variant(product, variant, category):
 
     variant_available = variant.get("available")
 
-    # Fast-path: skip HTML fetch when Shopify JSON already confirms sold out.
     if variant_available is False:
         result["units"] = 0
         result["units_basis"] = "CATALOG_UNAVAILABLE"
@@ -328,4 +302,266 @@ BASE_HEADERS = [
     "vendor",
     "current_price",
     "current_units",
+    "units_basis",
+    "status",
+    "previous_status",
+    "last_inspected",
+    "last_sold_out_at",
+    "last_restocked_at",
+    "total_sellout_count",
+    "total_restock_count",
+    "url",
 ]
+
+def update_timeline(
+    previous_state,
+    current_results,
+    catalog_variant_ids,
+    catalog_complete,
+    full_ts,
+    col_ts,
+):
+    os.makedirs(DATA_DIR, exist_ok=True)
+
+    existing_rows = {}
+    existing_headers = []
+
+    if os.path.exists(TIMELINE_CSV):
+        with open(TIMELINE_CSV, "r", newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+            existing_headers = list(reader.fieldnames or [])
+            for row in reader:
+                existing_rows[row["variant_id"]] = row
+
+    units_col = f"{col_ts} Units"
+    price_col = f"{col_ts} Price ($)"
+
+    historical_cols = [h for h in existing_headers if h not in BASE_HEADERS]
+    for column in [units_col, price_col]:
+        if column not in historical_cols:
+            historical_cols.append(column)
+
+    final_headers = BASE_HEADERS + historical_cols
+    current_dict = {item["variant_id"]: item for item in current_results}
+    updated_state = dict(previous_state)
+
+    all_variant_ids = list(
+        dict.fromkeys(list(existing_rows.keys()) + list(current_dict.keys()))
+    )
+
+    rows_to_write = []
+    transitions = {"SOLD_OUT": 0, "RESTOCKED": 0, "RELISTED": 0, "DELISTED": 0}
+
+    for variant_id in all_variant_ids:
+        row = existing_rows.get(variant_id, {}).copy()
+        old = previous_state.get(variant_id, {})
+
+        if variant_id in current_dict:
+            item = current_dict[variant_id]
+            new_status = item["status"]
+            previous_status = old.get("status", row.get("status", "UNKNOWN"))
+            last_sold_out = old.get("last_sold_out_at", row.get("last_sold_out_at", ""))
+            last_restocked = old.get("last_restocked_at", row.get("last_restocked_at", ""))
+            sellout_count = int(old.get("total_sellout_count", row.get("total_sellout_count", 0) or 0))
+            restock_count = int(old.get("total_restock_count", row.get("total_restock_count", 0) or 0))
+
+            if previous_status == "IN_STOCK" and new_status == "SOLD_OUT":
+                record_event(item, full_ts, "SOLD_OUT", previous_status, new_status)
+                last_sold_out = full_ts
+                sellout_count += 1
+                transitions["SOLD_OUT"] += 1
+                print(f"🔴 SOLD OUT: {item['title']} ({item['vendor']})")
+
+            elif previous_status == "SOLD_OUT" and new_status == "IN_STOCK":
+                record_event(item, full_ts, "RESTOCKED", previous_status, new_status)
+                last_restocked = full_ts
+                restock_count += 1
+                transitions["RESTOCKED"] += 1
+                print(f"🟢 RESTOCKED: {item['title']} ({item['vendor']})")
+
+            elif previous_status == "DELISTED" and new_status in ["IN_STOCK", "SOLD_OUT"]:
+                record_event(item, full_ts, "RELISTED", previous_status, new_status)
+                transitions["RELISTED"] += 1
+                print(f"🔵 RELISTED: {item['title']}")
+
+            effective_status = previous_status if new_status == "UNKNOWN" else new_status
+
+            row.update({
+                "variant_id": variant_id,
+                "product": item["title"],
+                "category": item["category"],
+                "vendor": item["vendor"],
+                "current_price": f'{item["price"]:.2f}',
+                "current_units": str(item["units"]) if item["units"] is not None else "",
+                "units_basis": item["units_basis"],
+                "status": effective_status,
+                "previous_status": previous_status,
+                "last_inspected": full_ts,
+                "last_sold_out_at": last_sold_out,
+                "last_restocked_at": last_restocked,
+                "total_sellout_count": sellout_count,
+                "total_restock_count": restock_count,
+                "url": item["url"],
+            })
+
+            row[units_col] = str(item["units"]) if item["units"] is not None else "-"
+            row[price_col] = f'{item["price"]:.2f}'
+
+            updated_state[variant_id] = {
+                **item,
+                "status": effective_status,
+                "last_inspected": full_ts,
+                "last_sold_out_at": last_sold_out,
+                "last_restocked_at": last_restocked,
+                "total_sellout_count": sellout_count,
+                "total_restock_count": restock_count,
+            }
+
+        elif catalog_complete and variant_id not in catalog_variant_ids:
+            previous_status = old.get("status", row.get("status", "UNKNOWN"))
+
+            if previous_status != "DELISTED":
+                delisted_item = {
+                    "variant_id": variant_id,
+                    "title": row.get("product", ""),
+                    "vendor": row.get("vendor", ""),
+                    "category": row.get("category", ""),
+                    "price": float(row.get("current_price") or 0),
+                    "units": 0,
+                    "url": row.get("url", ""),
+                }
+                record_event(delisted_item, full_ts, "DELISTED", previous_status, "DELISTED")
+                transitions["DELISTED"] += 1
+                print(f"⚪ DELISTED: {row.get('product', variant_id)}")
+
+            row["status"] = "DELISTED"
+            row["previous_status"] = previous_status
+            row["current_units"] = "0"
+            row[units_col] = "0"
+            row[price_col] = "-"
+
+            updated_state[variant_id] = {
+                **old,
+                "status": "DELISTED",
+                "last_inspected": full_ts,
+            }
+
+        else:
+            row.setdefault("variant_id", variant_id)
+
+        rows_to_write.append(row)
+
+    def sort_key(r):
+        try:
+            units = int(r.get("current_units") or 0)
+        except (ValueError, TypeError):
+            units = 0
+        return (r.get("category", ""), -units, r.get("product", ""))
+
+    rows_to_write.sort(key=sort_key)
+
+    with open(TIMELINE_CSV, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=final_headers, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(rows_to_write)
+
+    save_state(updated_state)
+    return transitions, len(rows_to_write)
+
+# =========================================================
+# 9. MAIN AUDIT LOOP
+# =========================================================
+
+def probe_all_products():
+    full_ts, col_ts = get_hst_timestamps()
+
+    print("\n" + "=" * 100)
+    print(" FARM LINK HAWAIʻI: FULL CATALOG INVENTORY & RESTOCK AUDIT (ALL ITEMS)")
+    print(f" Audit Timestamp: {full_ts}")
+    print("=" * 100 + "\n")
+
+    previous_state = load_state()
+    products, catalog_complete = fetch_all_products()
+
+    if not products:
+        print("❌ No products located.")
+        return
+
+    catalog_variant_ids = {
+        str(v.get("id", ""))
+        for p in products
+        for v in p.get("variants", [])
+        if v.get("id")
+    }
+
+    print(f"\n📦 Discovered {len(catalog_variant_ids)} unique variants across all categories.\n")
+
+    inspected_results = []
+    in_stock_count = 0
+    sold_out_count = 0
+    unknown_count = 0
+    failed_count = 0
+    live_pages_fetched = 0
+
+    for product in products:
+        category = product["_tracked_category"]
+        for variant in product.get("variants", []):
+            result, did_http = inspect_product_variant(product, variant, category)
+
+            if did_http:
+                live_pages_fetched += 1
+
+            if result is None:
+                failed_count += 1
+                if did_http:
+                    time.sleep(PRODUCT_DELAY)
+                continue
+
+            inspected_results.append(result)
+
+            if result["status"] == "IN_STOCK":
+                in_stock_count += 1
+            elif result["status"] == "SOLD_OUT":
+                sold_out_count += 1
+            else:
+                unknown_count += 1
+
+            if did_http:
+                time.sleep(PRODUCT_DELAY)
+
+    transitions, total_records = update_timeline(
+        previous_state,
+        inspected_results,
+        catalog_variant_ids,
+        catalog_complete,
+        full_ts,
+        col_ts,
+    )
+
+    print("\n" + "=" * 100)
+    print(" FULL SITE AUDIT SUMMARY")
+    print("-" * 100)
+    print(f" 🟢 Available for order:   {in_stock_count}")
+    print(f" 🔴 Sold out:              {sold_out_count}")
+    print(f" ⚪ Unknown status:        {unknown_count}")
+    print(f" ⚠️ Inspection failures:   {failed_count}")
+    print(f" 🌐 Live pages inspected:  {live_pages_fetched}")
+    print("-" * 100)
+    print(" INVENTORY TRANSITIONS THIS RUN")
+    print(f" 🔴 Newly sold out:        {transitions['SOLD_OUT']}")
+    print(f" 🟢 Recently restocked:    {transitions['RESTOCKED']}")
+    print(f" 🔵 Relisted:              {transitions['RELISTED']}")
+    print(f" ⚪ Delisted:              {transitions['DELISTED']}")
+    print("-" * 100)
+    print(f" 📊 Total historical SKUs: {total_records}")
+    print(f" 📁 Timeline: {TIMELINE_CSV}")
+    print(f" 📁 Events:   {EVENTS_CSV}")
+    print(f" 📁 State:    {STATE_FILE}")
+    print("=" * 100 + "\n")
+
+# =========================================================
+# 10. EXECUTION
+# =========================================================
+
+if __name__ == "__main__":
+    probe_all_products()
