@@ -378,3 +378,6 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2026-12-22 19:41:22 HST,43561500049465,Keiki Cukes Mini Cucumber,Hawaii Farming (Hawaiʻi),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,80,5.99,https://farmlinkhawaii.com/products/keiki-cukes?variant=43561500049465
 2026-12-22 19:41:22 HST,44731892531257,Molokai Sweet Potato,Twin Bridge Farms (Oʻahu),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,158,6.99,https://farmlinkhawaii.com/products/molokai-sweet-potato?variant=44731892531257
 2026-12-22 19:41:22 HST,43561546743865,Organic Green Onion,From Our Farmers (Hawaiʻi),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,40,3.69,https://farmlinkhawaii.com/products/organic-green-onion?variant=43561546743865
+2026-12-23 03:29:57 HST,43561620865081,Starfruit,OK Farms (Hawaiʻi),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,5.39,https://farmlinkhawaii.com/products/starfruit?variant=43561620865081
+2026-12-23 03:29:57 HST,45892293361721,Organic Edible Flowers,Mountain View Farms (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,7.99,https://farmlinkhawaii.com/products/organic-moringa-flowers?variant=45892293361721
+2026-12-23 03:29:57 HST,43561471705145,Green Onion,From Our Farmers (Hawaiʻi),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,2.99,https://farmlinkhawaii.com/products/green-onion?variant=43561471705145
