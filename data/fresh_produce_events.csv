@@ -441,3 +441,8 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2026-12-27 19:49:41 HST,43561552052281,Organic Lacinato Kale,MA‘O Organic Farms (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,4.99,https://farmlinkhawaii.com/products/organic-lacinato-kale?variant=43561552052281
 2026-12-27 19:49:41 HST,43561380118585,Bangin' Beet ʻUlu (Breadfruit) Hummus,ʻUlu Mana (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,10.99,https://farmlinkhawaii.com/products/bangin-beet-ulu-hummus?variant=43561380118585
 2026-12-27 19:49:41 HST,43561388376121,Blissed Out Beet Kraut,Big Island Booch (Hawaiʻi),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,13.99,https://farmlinkhawaii.com/products/blissed-out-beet-kraut?variant=43561388376121
+2026-12-28 06:08:08 HST,43655018905657,Meyer Lemon,Lokoea Farms (Oʻahu),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,7.19,https://farmlinkhawaii.com/products/meyer-lemon-bulk?variant=43655018905657
+2026-12-28 06:08:08 HST,51694553169977,Organic Sunrise Papaya,Kumu Farms (Maui),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,2.99,https://farmlinkhawaii.com/products/organic-sunrise-papaya-each?variant=51694553169977
+2026-12-28 06:08:08 HST,51694541897785,Sunrise Papaya,Kumu Farms (Maui),FRUIT,RESTOCKED,SOLD_OUT,IN_STOCK,1,2.49,https://farmlinkhawaii.com/products/sunrise-papaya-each?variant=51694541897785
+2026-12-28 06:08:08 HST,43561535995961,Organic Baby Bok Choy,MA‘O Organic Farms (Oʻahu),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,4.49,https://farmlinkhawaii.com/products/organic-baby-bok-choy?variant=43561535995961
+2026-12-28 06:08:08 HST,43561546743865,Organic Green Onion,From Our Farmers (Hawaiʻi),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,3.69,https://farmlinkhawaii.com/products/organic-green-onion?variant=43561546743865
