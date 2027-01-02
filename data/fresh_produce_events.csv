@@ -526,3 +526,8 @@ timestamp,variant_id,product,vendor,category,event,previous_status,new_status,un
 2027-01-01 09:41:48 HST,43561566208057,Organic Swiss Chard,MA‘O Organic Farms (Oʻahu),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,12,5.49,https://farmlinkhawaii.com/products/organic-swiss-chard?variant=43561566208057
 2027-01-01 09:41:48 HST,45170753372217,Sweet Corn,Nozawa's Farm,VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,27,6.99,https://farmlinkhawaii.com/products/sweet-corn?variant=45170753372217
 2027-01-01 09:41:48 HST,46131607175225,Yellow Sweet Onion Bag,Mahi Pono (Maui),VEGETABLE,RESTOCKED,SOLD_OUT,IN_STOCK,101,3.99,https://farmlinkhawaii.com/products/yellow-onion-bulk?variant=46131607175225
+2027-01-01 19:44:27 HST,44696173346873,Apple Banana,From Our Farmers (Hawaiʻi),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,4.99,https://farmlinkhawaii.com/products/apple-banana-1?variant=44696173346873
+2027-01-01 19:44:27 HST,43561608970297,Ruby Guava,Lokoea Farms (Oʻahu),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,8.99,https://farmlinkhawaii.com/products/ruby-guava?variant=43561608970297
+2027-01-01 19:44:27 HST,43561512468537,Lime,Mahi Pono (Maui),FRUIT,SOLD_OUT,IN_STOCK,SOLD_OUT,0,0.99,https://farmlinkhawaii.com/products/lime?variant=43561512468537
+2027-01-01 19:44:27 HST,43561524396089,Mint,Kiʻikiʻi Farm Provisions (Oʻahu),UNCLASSIFIED,SOLD_OUT,IN_STOCK,SOLD_OUT,0,3.49,https://farmlinkhawaii.com/products/mint?variant=43561524396089
+2027-01-01 19:44:27 HST,43561478717497,Hawaiian Chili Pepper Water,Kauai Juice Co (Kauaʻi),VEGETABLE,SOLD_OUT,IN_STOCK,SOLD_OUT,0,6.99,https://farmlinkhawaii.com/products/hawaiian-chili-pepper-water?variant=43561478717497
